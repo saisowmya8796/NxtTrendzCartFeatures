@@ -1,3 +1,7 @@
+.similar-link-item {
+  text-decoration: none;
+}
+
 .similar-product-item {
   display: flex;
   flex-direction: column;

@@ -30,6 +30,20 @@ class ProductItemDetails extends Component {
     this.getProductData()
   }
 
+  componentDidUpdate(prevProps) {
+    const {
+      match: {params: prevParams},
+    } = prevProps
+
+    const {
+      match: {params: currentParams},
+    } = this.props
+
+    if (prevParams.id !== currentParams.id) {
+      this.setState({quantity: 1}, this.getProductData)
+    }
+  }
+
   getFormattedData = data => ({
     availability: data.availability,
     brand: data.brand,
